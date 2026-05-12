@@ -1,0 +1,231 @@
+/* src/styles/DashboardPlaneacionRe.css */
+
+.dashboard-container.dark-theme {
+  min-height: 100vh;
+  background-color: #0b0f19; /* Fondo súper oscuro */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(234, 179, 8, 0.02), transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.02), transparent 25%),
+    radial-gradient(circle at 85% 50%, rgba(34, 197, 94, 0.02), transparent 25%);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 40px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================================================================
+   HEADER Y BANNER
+   ========================================================================== */
+.top-banner {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 25px;
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-wrapper {
+  color: #fff;
+}
+
+.top-banner h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+  color: #f8fafc;
+  text-transform: uppercase;
+}
+
+.welcome-text {
+  color: #94a3b8;
+  margin: 6px 0 0 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   BOTÓN CERRAR SESIÓN (Elegante y Moderno)
+   ========================================================================== */
+.btn-logout-custom {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.btn-logout-custom:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================================================
+   GRID DE TARJETAS
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.nav-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+  transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   BLOQUE DEL ÍCONO (RELLENO DE COLOR PURO)
+   ========================================================================== */
+.card-icon-box {
+  width: 100%;
+  height: 140px; /* Altura del bloque de color */
+  background-color: var(--card-color); /* Aquí entra el color puro (Verde, Azul, Amarillo) */
+  color: #0b0f19; /* Ícono en color súper oscuro para contraste perfecto */
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-header-wrapper h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  color: #f8fafc;
+  text-align: center;
+}
+
+/* ==========================================================================
+   BOTONES DE ACCESO
+   ========================================================================== */
+.card-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   🌟 HOVER EFFECTS Y COLORES (Uso de Variables)
+   ========================================================================== */
+.nav-card:not(.locked):hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+}
+
+/* Animación del bloque de color al pasar el mouse */
+.nav-card:not(.locked):hover .card-icon-box {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px -8px var(--card-color);
+}
+
+.nav-card:not(.locked) .card-btn {
+  background: transparent;
+  border: 1px solid var(--card-color);
+  color: var(--card-color);
+}
+
+.nav-card:not(.locked):hover .card-btn {
+  background: var(--card-color);
+  color: #0b0f19; /* Texto oscuro al iluminarse */
+}
+
+/* ==========================================================================
+   ESTADO BLOQUEADO
+   ========================================================================== */
+.nav-card.locked {
+  background: rgba(15, 23, 42, 0.3);
+  opacity: 0.8;
+}
+
+/* Si está bloqueado, el bloque de color se vuelve gris sutil */
+.nav-card.locked .card-icon-box {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #475569;
+}
+
+.nav-card.locked h3 {
+  color: #64748b;
+}
+
+.nav-card.locked .card-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .dashboard-container.dark-theme {
+    padding: 20px;
+  }
+  
+  .top-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .btn-logout-custom {
+    width: 100%;
+    justify-content: center;
+  }
+}
